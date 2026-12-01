@@ -11,6 +11,7 @@ motion graphics, b-roll, emphasis phrases, CTA, music, platform-safe layout, pre
   clean cuts, verify every render) come from a production pipeline and apply to every style.
 
 **New here? Open [START-HERE.md](START-HERE.md)** and copy-paste its prompt into Claude Code.
+Every other prompt you might need (styles, edits, changes, clips, delivery) is in **[PROMPTS.md](PROMPTS.md)**.
 
 ## How it works
 1. Drop 3–10 example videos into `references/<style-name>/`.
