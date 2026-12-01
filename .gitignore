@@ -1,0 +1,35 @@
+# media and work — never committed (large, private)
+references/**
+!references/README.md
+!references/.gitkeep
+projects/**
+!projects/.gitkeep
+edited/**
+!edited/.gitkeep
+styles/*/_analysis/
+styles/*/assets/music/**
+!styles/*/assets/music/README.md
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.wav
+*.m4a
+*.mp3
+*.mkv
+
+# secrets
+.env
+*.env
+keys.env
+client_secret*.json
+*token*.json
+.config/
+
+# system
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/
+*.pyc
+.hyperframes/

@@ -1,0 +1,56 @@
+{
+  "_comment": "Fallback values. Every style in styles/<name>/style.json overrides any of these. Do not put brand values here.",
+  "brand": { "name": "", "tagline": "", "logo": "" },
+  "colors": {
+    "primary": "#1F2937",
+    "accent": "#F5C542",
+    "paper": "#FAFAF7",
+    "ink": "#0A0A0A",
+    "text": "#FFFFFF",
+    "shade": "rgba(0,0,0,.45)"
+  },
+  "fonts": {
+    "body": "Poppins",
+    "display": "Poppins",
+    "files": [
+      { "family": "Poppins", "src": "fonts/Poppins-Light.ttf", "weight": 300 },
+      { "family": "Poppins", "src": "fonts/Poppins-Regular.ttf", "weight": 400 },
+      { "family": "Poppins", "src": "fonts/Poppins-Medium.ttf", "weight": 500 },
+      { "family": "Poppins", "src": "fonts/Poppins-SemiBold.ttf", "weight": 600 },
+      { "family": "Poppins", "src": "fonts/Poppins-Bold.ttf", "weight": 700 },
+      { "family": "Poppins", "src": "fonts/Poppins-ExtraBold.ttf", "weight": 800 },
+      { "family": "Poppins", "src": "fonts/Poppins-Black.ttf", "weight": 900 }
+    ]
+  },
+  "shape": { "radius": 28 },
+  "safeZone": { "left": 70, "right": 940, "top": 250, "bottom": 1450 },
+  "captions": {
+    "mode": "word",
+    "case": "upper",
+    "size": 92,
+    "weight": 800,
+    "color": "#FFFFFF",
+    "emphasisColor": "#F5C542",
+    "emphasizeNumbers": true,
+    "emphasis": [],
+    "stroke": 0,
+    "shadow": "0 4px 18px rgba(0,0,0,.55)",
+    "letterSpacing": "0em",
+    "pill": false,
+    "top": 1300,
+    "topOverGraphics": 1300,
+    "phraseTop": 1100,
+    "ctaTop": 1240,
+    "maxWords": 5,
+    "minWords": 3,
+    "punctuation": false,
+    "groups": [],
+    "ranges": [],
+    "hide": []
+  },
+  "chips": {},
+  "motion": { "enter": 0.6, "exit": 0.55, "ease": "power3.out", "easeIn": "power3.in" },
+  "music": { "volume": 0.08 },
+  "sfx": { "notify": "", "pop": "", "whoosh": "" },
+  "themes": {}
+}

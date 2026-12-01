@@ -1,0 +1,8 @@
+{
+  "_comment": "Demo style so the engine can be tested before any style is learned. Copy this folder to start a style by hand.",
+  "name": "_example",
+  "brand": { "name": "Your Brand", "tagline": "Your tagline", "logo": "" },
+  "colors": { "primary": "#2B2D42", "accent": "#EF8354", "paper": "#F7F5F0", "ink": "#111111", "text": "#FFFFFF", "shade": "rgba(0,0,0,.45)" },
+  "captions": { "mode": "chunk", "case": "none", "pill": true, "pillColor": "#EF8354", "pillTextColor": "#111111", "size": 62, "weight": 700, "letterSpacing": "-0.02em", "top": 1250 },
+  "music": { "volume": 0.08 }
+}
