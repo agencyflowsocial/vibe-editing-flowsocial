@@ -1,5 +1,6 @@
 # Credits and third-party notices
 
+- This template: MIT License, Copyright (c) 2026 Flow Social (see `LICENSE`).
 - **Vibe Editing starter kit** — MIT License, Copyright (c) 2026 Vibe Editing. The editorial rules in
   `engine/principles/cutting.md` and the scripts in `integrations/frameio-monday/` and `integrations/youtube/` are adapted
   from it (cloud-AI paths removed, Windows support added).
