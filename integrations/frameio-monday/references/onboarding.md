@@ -24,7 +24,7 @@ They can skip delivery setup and keep making local clips.
   → Frame.io API → OAuth Web App** (user authentication). Set both redirect URI and redirect
   pattern to `https://localhost:8000/callback`. Use that app's Client ID and Client Secret.
   An existing team-managed app is fine if their admin supplies the credentials privately.
-- Run `scripts/connect.py credentials` in an interactive terminal panel and let the user enter
+- Run `python3 integrations/frameio-monday/connect.py credentials` in an interactive terminal panel and let the user enter
   secrets into its hidden prompts. Never ask them to paste tokens into chat or source files.
   If interactive input isn't available, let them save the private JSON files described in
   [configuration](configuration.md) through a local editor; do not echo or read back secrets.
@@ -37,9 +37,9 @@ They can skip delivery setup and keep making local clips.
 
 - In their Monday account: **profile picture → Developers → API token → Show → Copy**.
   Admin alternative: **Administration → Connections → Personal API token**.
-- Enter their own token in the hidden prompt from `scripts/connect.py credentials` (leave existing
+- Enter their own token in the hidden prompt from `python3 integrations/frameio-monday/connect.py credentials` (leave existing
   Adobe fields blank). If the token option is unavailable, ask their account admin for API access.
-- Run `scripts/connect.py check` to read both signed-in identities. Then resolve and save the
+- Run `python3 integrations/frameio-monday/connect.py check` to read both signed-in identities. Then resolve and save the
   routes using [configuration](configuration.md), and run `verify_route` on each. Do not upload
   a test file. Read access doesn't prove upload permission; report permission failures precisely.
 

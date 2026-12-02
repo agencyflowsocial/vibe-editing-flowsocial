@@ -3,8 +3,8 @@
   "name": "{{style-name}}",
   "brand": { "name": "{{Brand name or empty}}", "tagline": "{{tagline or empty}}", "logo": "style-assets/logos/{{logo.png}}" },
   "colors": {
-    "primary": "{{main graphic colour, e.g. #743EA0}}",
-    "accent": "{{highlight colour, e.g. #CDA979}}",
+    "primary": "{{main graphic colour, e.g. #1F7A8C}}",
+    "accent": "{{highlight colour, e.g. #FF6B4A}}",
     "paper": "{{light background for cards}}",
     "ink": "{{dark text colour}}",
     "text": "{{text colour on primary/footage, usually #FFFFFF}}",

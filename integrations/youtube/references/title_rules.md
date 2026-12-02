@@ -1,62 +1,37 @@
-# /highlight — title rules (subscriber-optimized)
+# Titles for a highlights channel (subscriber-first)
 
-**PRIMARY KPI = `subs_per_1k_views` (subscriber conversion). NOT CTR.**
-The job of a highlights channel is to grow subscribers, so the job of the title is to pull the
-*right* viewer who then subscribes — not to win the click. Re-derive the ranking on your own
-YouTube Studio export (`highlight_studio_import.py`); the patterns below are the method.
+**Main goal: subscribers per 1,000 views, not click-through.** A title should pull in the viewer who will subscribe,
+not just the most clicks. The ranking below is a common starting point; re-rank it on the user's own Studio numbers
+(`feedback_loop.md`). The examples are made up; always write from THIS video's transcript.
 
----
-
-## The core finding: CTR and subscriber-conversion are DECOUPLED
-
-The highest-CTR title styles tend to be the **worst** subscriber converters:
-
-| | CTR | follows/1k |
-|---|---|---|
-| "Why…" / curiosity / reaction-personality | **highest** | **lowest** |
-| "You/Your" declarative, quoted question, contrarian | lower | **highest** |
-
-**Rule: chase the subscribe, not the click.** Only reach for a curiosity/"Why" title when the
-explicit goal of that upload is raw reach.
-
----
-
-## Pattern ranking by subs_per_1k_views (lead with the top patterns)
-
-1. **"Watch this if you're [specific struggle]"** — top converter *(small n, but standout)*
-   e.g. *"Watch this if you're working hard, but not making progress"*
-2. **"You / Your [declarative truth or command]"**
-   e.g. *"You need to upsell."*, *"You're Stuck Because You Can't Keep Customers"*, *"You Need Recurring Revenue"*
-3. **Quoted business question** (the Q&A/hotline signature)
-   e.g. *"Should I start a new business or keep my current one?"*, *"I grow sales teams, how do I scale?"*
-4. **"Helping a [chunked business] [specific tension/outcome]"**
-   e.g. *"Helping a Lead-Gen Company Create a Reverse Affiliate Offer"*
+## Patterns, strongest first (points in `patterns.json`)
+1. **"Watch this if you're [specific struggle]"**
+   e.g. *Watch this if your house has been on the market for 90 days*
+2. **"You / Your [blunt truth or instruction]"**
+   e.g. *You're pricing your home for the wrong buyer*, *Your first offer should never be your best*
+3. **A quoted question a viewer would also ask** (keep the quotation marks)
+   e.g. *"Should I sell now or wait until spring?"*
+4. **"Helping a [situation, one level broader] [the specific tension]"**
+   e.g. *Helping a First-Time Buyer Compete Against Cash Offers*
 5. **"How to [specific outcome]"**
-6. **Number-lead** ("1 Habit That Fixes 90% of Problems") — big reach, medium subs
-- ⚠️ **"Why…"** — best CTR, **worst subs**. Reach play only.
-
-Hook-type signal agrees: **contrarian + question convert; curiosity + story don't.**
-
----
+6. **Number first** ("3 Questions to Ask Before You Sign") — good reach, medium subscribers.
+- **"Why…" / vague curiosity** — often the most clicks, fewest subscribers. Only when the user wants a reach play.
 
 ## Format defaults
-
-- **Q&A / hotline** (a caller + host): default to **(a)** the caller's quoted question *if it's one a viewer would also ask*, or **(b)** `Helping a [business chunked up one level] [the specific tension]`.
-  - **Chunk the niche up one level:** Glamping Resort → Resort Business; Immigration Law Firm → Law Firm; Dirt Bike Coach → Coaching Business.
-  - Name the **tension**, not just "scale": *"…Quit"*, *"…Charge What They're Worth"*, *"…Get to $50M/Year"*.
-- **Monologue / podcast clip** (host teaching): `You/Your` declarative or `How to [outcome]`.
+- **Q&A / call-in** (a guest asks, a host answers): the guest's question in quotes if a viewer would ask it too,
+  or `Helping a [situation one level broader] [tension]`. Broaden the niche one level (Condo in Midtown → Condo;
+  Yoga Studio → Studio Business) and name the tension, not just "grow".
+- **Monologue / teaching clip:** a "You/Your" line or "How to [outcome]".
 
 ## Hard rules
+- Use the strongest near-verbatim line or the real number from THIS transcript. Every title traces to a real line.
+- About 70 characters max. One idea. Makes sense to a stranger with no other context.
+- Quoted-question titles keep their quotation marks.
+- No clickbait teasers ("…you won't believe", "…for a reason"). No em dashes (use periods). No formula labels in
+  the title ("HELPING", "WHY").
+- Follow the style's own "Never" rules from `styles/<style>/STYLE.md` (topics or words the brand avoids).
 
-- Optimize for subscribers; a curiosity/"Why" title is allowed ONLY when the goal is reach.
-- **Steal the moment** — use the strongest *verbatim* line; pull the real number from THIS transcript.
-- ≤ ~70 characters. One idea. **Fully self-contained** (a stranger gets it cold — no context bleed from another video).
-- **NEVER** mention mom / mother / family. No vague teasers ("…for a reason", "…you won't believe"). No em-dashes (use periods). No formula labels ("HELPING", "WHY") in the final string.
-- Every title must trace to a specific line in THIS transcript.
-- **Quoted-question titles MUST keep the quotation marks** — `"Should I start a new business or keep my current one?"`. The quotes are the proven style *and* how the miner recognizes the pattern; drop them and it reads as a generic statement and scores lower.
-
-## A/B/C angles (for the 3-title scheduler) — re-ranked for subs
-
-- **A — sub play:** "You/…" declarative OR the quoted question (highest f1k).
-- **B — specific-viewer pain:** "You're [struggling with X]" / "Watch this if you're [struggle]".
-- **C — reach play:** contrarian bold claim OR a real surprising number (the curiosity slot — flagged as the riskiest for subs, never a vague tease).
+## Three-title A/B/C (when the user wants alternates)
+- **A — subscriber play:** a "You/Your" line or the quoted question.
+- **B — specific viewer:** "Watch this if you're [struggle]" / "You're [struggling with X]".
+- **C — reach play:** a contrarian claim or the most surprising real number. Never a vague tease.

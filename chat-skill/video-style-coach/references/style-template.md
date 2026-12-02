@@ -8,7 +8,7 @@
 {{Brand or creator, what they make, who watches, the platform(s). Voice and tone of on-screen copy.}}
 
 ## The look in one paragraph
-{{e.g. "Clean luxury: purple overlays, white letters, gold accents, Poppins only, no emojis or grain."}}
+{{e.g. "Bright and punchy: teal overlays, white letters, coral accents, one bold sans font, no emojis or film grain."}}
 
 ## Captions
 - Type: {{word-by-word ALL CAPS / 4-5 word pills / sentence subtitles}} — `captions.mode` = {{…}}

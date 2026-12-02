@@ -6,7 +6,7 @@ description: Highlights-channel workflow for horizontal 16:9 YouTube "mid" video
 # YouTube mids (16:9) — mine, then title + schedule
 
 KPI = **subscribers per 1,000 views**, not views or click-through. Mids stay **16:9**; for 9:16 shorts use make-clips.
-References in `integrations/youtube/references/`: `cutting_prompts.md` (how Q&A/hotline gets cut), `selection_rules.md`
+References in `integrations/youtube/references/`: `cutting_prompts.md` (how a long recording gets segmented and cut), `selection_rules.md`
 (scored fields), `title_rules.md` (titles), `feedback_loop.md` (tuning on their data); weights in `patterns.json`.
 
 ## MINE (recording → finished mids, delivered locally)
@@ -30,7 +30,7 @@ Then:
 ```
 python3 integrations/youtube/highlight_post.py --channel-id UC… --list        # drafts as JSON; first run opens their Google sign-in
 ```
-Write a title per draft yourself from `title_rules.md` (lead with You / the quoted question / Helping; keep quote marks;
+Write a title per draft yourself from `title_rules.md` (lead with Watch-this-if / You / the quoted question; keep quote marks;
 never clickbait) into `<dir>/titles.json` `{ "<videoId>": "<title>" }`. Show them the titles, then:
 ```
 python3 integrations/youtube/highlight_post.py --channel-id UC… --titles <dir>/titles.json --dry-run

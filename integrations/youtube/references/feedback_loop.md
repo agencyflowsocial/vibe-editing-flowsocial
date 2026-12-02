@@ -1,38 +1,21 @@
-# /highlight — the closed loop + how it learns
+# Tuning on the user's own channel
 
 ```
-raw recording
- → /highlight: transcribe → mine → score+title (highlight_miner.py)
- → cut 16:9 (highlight_cut.py → lib/_shared/precision_cut.py) [+ optional brand/cta/outro.mp4]
- → upload as drafts (manually, or highlight_publish_bridge.py --yes-upload)
- → POST: titles (title_sop.py, subs-optimized) + schedules to YOUR channel (highlight_post.py)
- → POSTED
- → [feedback] Studio re-export → highlight_studio_import.py → numbers widen
- → miner scoring + title patterns sharpen on the next run
+long recording → transcribe (engine/scripts/transcribe.mjs) → segment + score + rank (Claude, selection_rules.md)
+ → cut 16:9 (engine/scripts/cut.mjs) [+ optional styles/<style>/assets/cta/outro.mp4]
+ → the user uploads them as private drafts in YouTube Studio
+ → titles (Claude, title_rules.md) + scheduling (highlight_post.py) on THEIR channel
+ → a few weeks later: their Studio numbers re-rank patterns.json
 ```
 
-## Two learning mechanisms
+## Re-ranking (about once a month, when the user asks)
+1. The user exports their YouTube Studio table: **Studio → Analytics → Advanced mode → Content**, metrics *Views* and
+   *Subscribers*, date range = since the first mids, **Export → CSV**. They drop the CSV into the chat.
+2. Claude computes subscribers per 1,000 views for each video and groups the titles by pattern (the regexes in
+   `patterns.json`). Only trust a pattern with 5+ videos.
+3. Claude shows a small table (pattern · videos · median subs per 1k) and proposes new `points`. Change
+   `patterns.json` only after the user agrees, and note the date and what changed in the style's `NOTES.md`.
 
-### 1. mid → source linkage — `highlight_source_match.py`
-Links a mid back to the longer video it was cut from, by transcript overlap (which longer
-video contains a mid's word-shingles). Gives you real **mid ↔ full-source pairs** to learn cut
-patterns from, and answers "compare the mid to the full video." Works against a **local library
-of your own transcripts** (a directory of `*.json`/`*.txt`, or a simple SQLite table you build)
-— no external service. Mids whose source isn't in your library are reported unlinked — the
-honest "can't link it" set (expected for live Q&A/hotline whose raw isn't published).
-
-### 2. performance refresh — `highlight_studio_import.py`
-The weights in `config/patterns.json` ship as starter defaults. Pull a fresh YouTube Studio
-"Table data.csv" monthly and import it to widen + refresh the numbers behind your weights.
-Preview by default; `--write-db` persists to a local SQLite file you control.
-
-## The measurement that closes the loop
-Tag the titles you publish with the rule version you used. After a Studio refresh, compare the
-median `subs_per_1k_views` of titles written with the subs-optimized rules vs older ones to prove
-the rules actually moved the needle, then tune `config/patterns.json` (the pattern→f1k weights)
-on the widened data. That's the loop: post → measure → re-weight → mine better.
-
-## Cadence (suggested)
-- Each new raw recording → `/highlight` → review → cut → upload → POST.
-- Monthly → Studio export → `highlight_studio_import.py --write-db` → re-check `patterns.json`
-  weights against the fresh numbers.
+## Checking that it worked
+Compare the median subscribers per 1,000 views of titles written after a re-rank with the ones before. If it didn't
+move, keep the old points.
