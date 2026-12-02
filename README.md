@@ -41,7 +41,7 @@ node engine/scripts/analyze-reference.mjs "<reference.mp4>" styles/<style>/_anal
 node engine/scripts/prep.mjs <style> <slug> "<video.mp4>"
 node engine/scripts/cut.mjs <video> <transcript.json> <spans.json> <out.mp4>
 node engine/scripts/reframe.mjs <landscape.mp4> <vertical.mp4>
-node engine/build.mjs <slug> && npx hyperframes lint projects/<slug>
+node engine/scripts/check.mjs <slug> <t1,t2,…>        # build + lint + snapshot, prints only problems
 npx hyperframes preview projects/<slug>  ·  npx hyperframes render -q delivery -o edited/<style>/<name>.mp4
 node engine/scripts/verify-render.mjs edited/<style>/<name>.mp4
 ```

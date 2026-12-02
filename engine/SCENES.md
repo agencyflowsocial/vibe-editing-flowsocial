@@ -16,7 +16,7 @@ export default {
   // duration: 42.5,             // optional, defaults to meta.json (black export tail already removed)
   music: { src: 'music.mp3', volume: 0.08, mediaStart: 0 },
   sfx: [{ src: 'sfx/pop.mp3', t: '@deal', volume: 0.5 }],
-  matte: 'assets/matte.webm',    // optional: captions behind the speaker's head (see below)
+  matte: 'assets/matte.webm',    // only if asked: captions behind the speaker's head (see below)
   punch: [],                     // optional punch-ins [{ t0, t1, scale: 1.12 }] — only if the style uses them
   captions: {                    // anything here overrides the style's caption settings for this video
     ranges: [{ t0: 12.0, t1: 15.5, top: 300 }],          // move captions (e.g. above the head)
@@ -71,7 +71,7 @@ variables (`--primary --accent --paper --ink --text --font --display --radius`).
 scene slides away. When a custom graphic works well, log it in the style's `NOTES.md` so the next video doesn't reuse
 it as its "unique" piece (it can still be a workhorse later).
 
-## Captions behind the speaker's head
+## Captions behind the speaker's head (only when the person asks, or their STYLE.md says always)
 1. `npx --yes hyperframes@latest remove-background projects/<slug>/src.mp4 -o projects/<slug>/assets/matte.webm`
    (local model, slow: one video at a time). Look at 3 frames: hair and hands cut cleanly?
 2. `matte: 'assets/matte.webm'` in edit.mjs. The matte hides itself under full-screen graphics automatically.

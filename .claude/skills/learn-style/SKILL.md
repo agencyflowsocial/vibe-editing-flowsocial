@@ -32,7 +32,8 @@ For each video write down (in `styles/<name>/_analysis/<video>/observations.md`)
 - **Captions:** word-by-word vs groups vs sentences; words per caption; font family guess (geometric sans like
   Poppins/Montserrat, condensed like Bebas/Anton, serif, handwritten); weight; case; size as % of frame width;
   colour; outline/shadow/box/pill; emphasis colour and which words get it; y position (in 1920 px); animation hints
-  (pop, fade, karaoke highlight); whether captions sit behind the head.
+  (pop, fade, karaoke highlight); whether captions sit behind the head (if they do, ask the person whether they want
+  that on every video; write it into STYLE.md only on a yes, otherwise it stays an on-request extra).
 - **Graphics:** which kinds appear (full-screen b-roll with title, stat/number, list, card, lower third, CTA button,
   comment bubble, logo sting, progress bar, emoji/sticker), when they appear (on which words), how long, how they enter
   and leave.
@@ -76,8 +77,8 @@ Delete `styles/<name>/_analysis/*/frames` only if the user asks (they're useful 
 
 ## 6. Prove it
 Build a 10–20 s test with the new style on one of the reference videos (or a clip the user gives):
-`prep.mjs <name> style-test-<name> "<video>"`, write an `edit.mjs` that uses the style's typical scenes, build, lint,
-snapshot. Show the snapshots next to the matching reference frames and ask: "Does this feel like your style? What's
+`prep.mjs <name> style-test-<name> "<video>"`, write an `edit.mjs` that uses the style's typical scenes, then
+`node engine/scripts/check.mjs style-test-<name> <key times>` (build, lint, snapshot in one). Show the snapshots next to the matching reference frames and ask: "Does this feel like your style? What's
 off?" Adjust `style.json`/STYLE.md until they say yes. Then delete the test project.
 
 ## 7. Tell them

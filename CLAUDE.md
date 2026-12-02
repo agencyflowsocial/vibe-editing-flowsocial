@@ -33,6 +33,8 @@ or offer `_example` as a temporary neutral look.
 ## Rules
 - The craft rules in `engine/principles/editing-principles.md` apply to every edit; the style decides the look.
 - Edit `projects/<slug>/edit.mjs`, never the generated `index.html`.
+- Captions go in front of the video. Behind-the-head (matte) only when they ask, or their STYLE.md says always.
+- Work lean: read only the parts of files you need, check with `engine/scripts/check.mjs`, run renders in the background.
 - Preview before rendering. Render only when they ask. Never delete or overwrite their source files.
 - Never put secrets in the repo or the chat. Never publish/upload/post anything without that exact request.
 - When they correct something a style should always do, write it into that style's STYLE.md ("Learned from revisions").
